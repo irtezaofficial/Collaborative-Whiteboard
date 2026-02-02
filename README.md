@@ -1,14 +1,21 @@
 # Collaborative Whiteboard
 
-A real-time collaborative drawing application built with .NET 10, allowing multiple users to draw, sketch, and interact on a shared whiteboard over a TCP network connection.
+A real-time collaborative drawing application built with .NET 10, allowing
+multiple users to draw, sketch, and interact on a shared whiteboard over a TCP
+network connection.
 
-## ?? About
+## 📝 About
 
-This project implements a client-server architecture for real-time collaborative drawing. Multiple clients can connect to a central server and see each other's drawings in real-time. The application supports various drawing tools, shapes, and colors, making it perfect for collaborative brainstorming, remote teaching, or visual communication.
+This project implements a client-server architecture for real-time collaborative
+drawing. Multiple clients can connect to a central server and see each other's
+drawings in real-time. The application supports various drawing tools, shapes,
+and colors, making it perfect for collaborative brainstorming, remote teaching,
+or visual communication.
 
-## ? Features
+## ✨ Features
 
 ### Drawing Tools
+
 - **Brush**: Freehand drawing with adjustable size
 - **Geometric Shapes**: Circle, Square, Rectangle, Triangle
 - **Eraser**: Remove unwanted drawings
@@ -18,30 +25,37 @@ This project implements a client-server architecture for real-time collaborative
 - **Clear Canvas**: Remove all drawings at once
 
 ### Networking
-- **TCP-based Communication**: Reliable message delivery with length-prefixed framing
-- **Real-time Synchronization**: All drawing events are instantly broadcast to connected clients
+
+- **TCP-based Communication**: Reliable message delivery with length-prefixed
+  framing
+- **Real-time Synchronization**: All drawing events are instantly broadcast to
+  connected clients
 - **Multi-client Support**: Unlimited simultaneous connections
 - **Connection Management**: Manual connect/disconnect controls
 - **Network Interface Display**: Server shows all available LAN IP addresses
 
 ### Additional Features
+
 - **Export to PDF**: Save your collaborative work as a PDF document
 - **Export to PNG**: Save canvas as an image file
 - **Connection Status**: Visual indicators for connection state
 - **Responsive UI**: Modern WPF interface with intuitive controls
 
-## ??? Architecture
+## 🏗️ Architecture
 
 The project consists of three main components:
 
 ### 1. DrawingServer (Server)
+
 - TCP server listening on port 5266 (default)
 - Manages all client connections using `TcpConnectionManager`
 - Broadcasts drawing events to all connected clients (except sender)
 - Displays server network interfaces and connection logs
-- Thread-safe client connection handling with semaphore-based write synchronization
+- Thread-safe client connection handling with semaphore-based write
+  synchronization
 
 ### 2. DrawingClient (Client)
+
 - WPF-based graphical user interface
 - TCP client for connecting to the server
 - Real-time drawing canvas with multiple tools
@@ -49,12 +63,13 @@ The project consists of three main components:
 - Manual connection controls with IP and port input
 
 ### 3. DrawingShared (Shared)
+
 - Shared data models between client and server
 - `DrawEvent`: Represents drawing actions (draw, clear, erase)
 - `ShapeType`: Enumeration of available shapes
 - `EventType`: Types of drawing events
 
-## ??? Tech Stack
+## 🛠️ Tech Stack
 
 - **.NET 10**: Latest .NET framework
 - **C# 14.0**: Modern C# language features
@@ -64,13 +79,13 @@ The project consists of three main components:
 - **PdfSharp**: PDF generation library
 - **Async/Await**: Asynchronous programming for responsive UI and efficient I/O
 
-## ? Prerequisites
+## ✅ Prerequisites
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) or later
 - Windows OS (for WPF client)
 - Visual Studio 2022 (or later) or any compatible IDE
 
-## ?? Getting Started
+## 🚀 Getting Started
 
 ### 1. Clone the Repository
 
@@ -96,9 +111,11 @@ cd DrawingServer
 dotnet run
 ```
 
-The server will display available network interfaces and their IP addresses. Note the IP address you want clients to connect to.
+The server will display available network interfaces and their IP addresses.
+Note the IP address you want clients to connect to.
 
 **Server Output Example:**
+
 ```
 ===================================================
   COLLABORATIVE DRAWING TCP SERVER
@@ -135,12 +152,13 @@ Or run the executable directly after building.
 4. The status bar will show "Connected" in green when successful
 5. Start drawing! Your drawings will be visible to all connected clients
 
-## ?? Usage Guide
+## 📚 Usage Guide
 
 ### Drawing Tools
 
 1. **Brush**: Select from the tool dropdown, click and drag to draw freehand
-2. **Shapes** (Circle, Square, Rectangle, Triangle): Select tool, click and drag to create
+2. **Shapes** (Circle, Square, Rectangle, Triangle): Select tool, click and drag
+   to create
 3. **Eraser**: Click or drag over shapes to remove them
 4. **Pointer**: Click on shapes to select and drag them to move
 5. **Color Picker**: Choose from available colors
@@ -162,20 +180,23 @@ Or run the executable directly after building.
 
 - **Clear Canvas**: Removes all drawings (synchronized across all clients)
 
-## ?? Network Protocol
+## 🌐 Network Protocol
 
 The application uses a custom TCP protocol with message framing:
 
 ### Message Format
+
 ```
 [4-byte length prefix (big-endian)][JSON payload]
 ```
 
 ### Frame Structure
+
 1. **Length Prefix** (4 bytes): Size of the JSON message in bytes
 2. **Payload**: UTF-8 encoded JSON string containing the `DrawEvent`
 
 ### Example DrawEvent JSON
+
 ```json
 {
   "Type": 0,
@@ -190,11 +211,13 @@ The application uses a custom TCP protocol with message framing:
 ```
 
 ### Event Types
+
 - `Draw` (0): Standard drawing action
 - `Clear` (1): Clear the entire canvas
 - `Erase` (2): Erase at specific coordinates
 
 ### Shape Types
+
 - `Brush` (0): Freehand drawing
 - `Circle` (1): Circle shape
 - `Square` (2): Square shape
@@ -203,19 +226,21 @@ The application uses a custom TCP protocol with message framing:
 - `Pointer` (5): Selection tool
 - `Eraser` (6): Eraser tool
 
-## ?? Configuration
+## ⚙️ Configuration
 
 ### Server Configuration
+
 - **Default Port**: 5266 (can be modified in `Program.cs`)
 - **Max Message Size**: 1 MB per message
 - **Connection Timeout**: Handled by TCP keepalive
 
 ### Client Configuration
+
 - **Server IP**: Configurable via UI
 - **Server Port**: Configurable via UI
 - **Auto-connect**: Disabled (manual connection required)
 
-## ?? Project Structure
+## 📁 Project Structure
 
 ```text
 Network_Programming_Project/
@@ -238,11 +263,12 @@ Network_Programming_Project/
   README.md                            # This file
 ```
 
-## ??? Troubleshooting
+## 🛠️ Troubleshooting
 
 ### Connection Issues
 
 **Problem**: Client cannot connect to server
+
 - Verify the server is running and displaying "Server started successfully"
 - Check the IP address is correct (use the one displayed by the server)
 - Ensure the port number matches (default: 5266)
@@ -250,6 +276,7 @@ Network_Programming_Project/
 - Ensure both client and server are on the same network (for LAN connections)
 
 **Problem**: "Connection Lost" message appears
+
 - Server may have been stopped
 - Network connection may have been interrupted
 - Click "Disconnect" and "Connect" again to reconnect
@@ -257,11 +284,13 @@ Network_Programming_Project/
 ### Drawing Issues
 
 **Problem**: Drawings not appearing on other clients
+
 - Verify all clients are connected (check status bar shows "Connected" in green)
 - Ensure the server console shows all expected client connections
 - Try disconnecting and reconnecting the client
 
 **Problem**: Shapes cannot be moved with Pointer tool
+
 - Ensure "Pointer" is selected in the tool dropdown
 - Click directly on the shape (not empty space)
 - Selected shapes will highlight in blue
@@ -269,16 +298,18 @@ Network_Programming_Project/
 ### Export Issues
 
 **Problem**: PDF export fails
+
 - Ensure PdfSharp NuGet package is properly installed
 - Check you have write permissions in the target directory
 - Try exporting to a different location
 
 **Problem**: PNG export fails
+
 - Verify the canvas contains drawable content
 - Check available disk space
 - Ensure file path is valid
 
-## ?? Contributing
+## 🤝 Contributing
 
 Contributions are welcome! Here are some ways you can contribute:
 
@@ -288,34 +319,38 @@ Contributions are welcome! Here are some ways you can contribute:
 4. Improve documentation
 
 ### Development Guidelines
+
 - Follow C# coding conventions
 - Maintain async/await patterns for network operations
 - Ensure thread-safety for shared resources
 - Add XML documentation comments for public APIs
 - Test with multiple clients before submitting
 
-## ?? License
+## 📜 License
 
 This project is part of a Network Programming course assignment.
 
-## ?? Authors
+## 👤 Authors
 
 - [Huzaifa Shahid](https://github.com/huzaifashahid2003)
 - Contributors welcome!
 
-## ?? Acknowledgments
+## 🙏 Acknowledgments
 
 - Built as part of Network Programming coursework
 - Uses PdfSharp library for PDF generation
 - Inspired by collaborative whiteboard applications
 
-## ?? Contact
+## 📬 Contact
 
-For questions or support, please open an issue on the [GitHub repository](https://github.com/irtezaofficial/Collaborative-Whiteboard).
+For questions or support, please open an issue on the
+[GitHub repository](https://github.com/irtezaofficial/Collaborative-Whiteboard).
 
 ---
 
-**Note**: This is a course project demonstrating TCP networking and real-time collaboration concepts. For production use, consider adding:
+**Note**: This is a course project demonstrating TCP networking and real-time
+collaboration concepts. For production use, consider adding:
+
 - Authentication and authorization
 - Encryption (TLS/SSL)
 - Persistent storage
